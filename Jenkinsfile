@@ -6,13 +6,12 @@ pipeline {
         IMAGE_NAME = "hello-world-app"
         APP_SERVER = "51.21.171.200"
     }
-
     stages {
 
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/NagashreeSS/jenkins-docker-cicd'
+                    url: 'https://github.com/Poojaaksha/Jekins-docker-demo.git'
             }
         }
 
@@ -48,7 +47,7 @@ pipeline {
             steps {
                 sshagent(credentials: ['app-server-ssh']) {
                     sh '''
-                        ssh ubuntu@${APP_SERVER} '
+                        ssh ubuntu@${APP_SERVER} "
                             set -e
 
                             sudo docker load -i /tmp/${IMAGE_NAME}.tar
@@ -61,13 +60,12 @@ pipeline {
                                 -p 80:80 \
                                 ${IMAGE_NAME}:${BUILD_NUMBER}
 
-                            rm -f /tmp/${IMAGE_NAME}.tar
-                        '
+                            sudo rm -f /tmp/${IMAGE_NAME}.tar
+                        "
                     '''
                 }
             }
         }
-
     }
 
     post {
